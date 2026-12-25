@@ -1,0 +1,6 @@
+/* отступы под вырез и полоску «Домой» */
+#nav{padding-bottom:env(safe-area-inset-bottom)}.fab{bottom:calc(84px + env(safe-area-inset-bottom))}#toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+main{padding:calc(20px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(170px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+#sheet{padding-top:env(safe-area-inset-top)}#sheet>div{padding-bottom:calc(40px + env(safe-area-inset-bottom))}#dlg>div{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+button,label{touch-action:manipulation;-webkit-user-select:none;user-select:none}input[type=date],input[type=time]{text-align:left}input::-webkit-date-and-time-value{text-align:left}
+.inst{border:2px solid var(--c0);border-radius:16px;padding:16px 18px;margin-bottom:24px;background:var(--card)}.inst b{font-size:18px}.inst ol{padding-left:22px;margin:10px 0}.inst p{margin:0;color:var(--red);font-weight:600}

@@ -1,0 +1,7 @@
+const V = 'a86708501c', CORE = 'pets-core-' + V, OCR = 'pets-ocr-a1fae279a2', FILES = ["./", "app.css", "app.js", "breeds.js", "health.js", "i18n.js", "icon-180.png", "icon-192.png", "icon-512.png", "index.html", "logic.js", "manifest.webmanifest", "onest-cyrillic-wght-normal.woff2", "onest-latin-wght-normal.woff2", "onest-license.txt", "web.css", "web.js"], OFILES = ["ocr-eng.bin", "ocr-lib.js", "ocr-rus.bin", "ocr-ukr.bin", "ocr-worker.js"];
+self.addEventListener('install', e => e.waitUntil(caches.open(CORE).then(c => c.addAll(FILES.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('pets-') && x !== CORE && x !== OCR).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+// Файлы распознавания (около 9 МБ) докачиваются в фоне, запуску они не мешают
+self.addEventListener('message', e => { if (e.data === 'ocr') e.waitUntil(caches.open(OCR).then(async c => { for (const u of OFILES) if (!await c.match(u)) await c.add(u); }).catch(() => {})); });
+self.addEventListener('fetch', e => { const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  e.respondWith((async () => { const m = await caches.match(e.request, { ignoreSearch: true }) || e.request.mode === 'navigate' && await caches.match('./index.html'); return m || fetch(e.request); })()); });
