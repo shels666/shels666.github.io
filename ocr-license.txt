@@ -1,0 +1,1 @@
+Tesseract.js, tesseract.js-core: Apache-2.0. Traineddata: Apache-2.0 (tesseract-ocr). worker.js: core + worker, исправлен один вызов (t.data -> t.code).
